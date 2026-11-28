@@ -37,9 +37,24 @@ class ExpandedVoices(unittest.TestCase):
                 for key in AMBIENT:
                     self.assertRegex(ambient_source, r"\b" + key + r"\s*=\s*\{")
                     self.assertIn("append(root.ambient." + key + ",", data)
+                for key in ("REJUVENATION", "MOONFIRE"):
+                    generic = re.search(
+                        r"append\(root\.texts\." + key + r"\.gruppe, \{ ([^}]+) \}\)",
+                        data,
+                    )
+                    targeted = re.search(
+                        r"append\(root\.texts\." + key + r"\.ziel, \{ ([^}]+) \}\)",
+                        data,
+                    )
+                    self.assertIsNotNone(generic, key + " has generic variants")
+                    self.assertIsNotNone(targeted, key + " has target-eligible variants")
+                    self.assertEqual(
+                        re.findall(r'"([^"]+)"', targeted.group(1)),
+                        re.findall(r'"([^"]+)"', generic.group(1)),
+                    )
                 voice_lines = []
                 for line in data.splitlines():
-                    if line.startswith("append(root."):
+                    if line.startswith("append(root.") and ".ziel," not in line:
                         voice_lines.extend(re.findall(r'"([^"]+)"', line))
                 self.assertEqual(len(voice_lines), 16)
                 self.assertEqual(len(voice_lines), len(set(voice_lines)))
