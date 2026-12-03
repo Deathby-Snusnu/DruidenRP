@@ -2,7 +2,7 @@
 ## Title: Druiden RP
 ## Notes: Rollenspieltexte fuer Druiden, abgeleitet von PaladinRP
 ## Author: Hannes; DruidenRP adaptation
-## Version: 0.4.2
+## Version: 0.4.3
 ## SavedVariablesPerCharacter: DruidenRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
@@ -37,5 +37,6 @@ core\Text.lua
 core\Chat.lua
 core\Cooldown.lua
 core\Ambient.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 DruidenRP.lua

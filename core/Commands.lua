@@ -187,7 +187,10 @@ SlashCmdList.DRUIDENRP = function(message)
     local command, argument = (message or ""):match("^%s*(%S+)%s*(.-)%s*$")
     command = command and command:lower() or "help"
     argument = argument or ""
+    if command == "?" then command = "help" end
+    if addon.HandleCommandQuery(command, argument, "/drp") then return end
     if command == "help" and argument == "" then
+        addon.CommandHelp("/drp")
         addon.Notify("/drp list [racial|all] | /drp <schluessel> | /drp status")
         addon.Notify("/drp chance 0-100 | /drp cooldown 0-3600")
         addon.Notify("/drp channel [SAY | YELL | EMOTE | PARTY | RAID | INSTANCE_CHAT | AUTO]")
@@ -197,8 +200,9 @@ SlashCmdList.DRUIDENRP = function(message)
     elseif command == "list" then
         ShowDynamicList(argument:lower(), "drp")
     elseif command == "status" and argument == "" then
-        addon.Notify(string.format("Chance: %g%% | Cooldown: %gs | Kanal: %s | Sprache: %s",
-            addon.db.textChance, addon.db.cooldown, addon.db.chatChannel, addon.GetOutputLanguage()))
+        addon.CommandStatus()
+    elseif command == "debug" and argument == "" then
+        addon.CommandDebug("DRUID", "0.4.3")
     elseif command == "chance" or command == "cooldown" then
         local maximum = command == "chance" and 100 or 3600
         local value = tonumber(argument)
