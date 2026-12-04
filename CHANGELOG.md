@@ -1,3 +1,8 @@
+## Aktueller Quellstand: 0.4.3 (unveröffentlicht)
+
+- Version `0.4.3` entspricht der TOC.
+- Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
+
 # Changelog
 
 Aenderungen an DruidenRP. Eine nicht belegte Release-Historie wird nicht
