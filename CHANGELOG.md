@@ -1,6 +1,7 @@
 ## Aktueller Quellstand: 0.5.0 (unveröffentlicht)
 
 - Individuelle Originaltexte und Emotes für alle 59 vorhandenen RP-Schlüssel in DE/EN/FR ersetzen die rekursive generische Expansion. Neue Tiergestalt-Aktionen sind wortlose Emotes; alte Basis- und persönliche Texte bleiben bestehen.
+- Fünf Volksprofile mit eigenen Bären-/Katzenhandlungen und Traum-Ambient, vier vormals leere zielneutrale Skyborne-Pools pro Sprache individuell ergänzt.
 - Keine neuen Spell-IDs, Zielauflösung, Chat-Events oder SavedVariables-Änderungen. Ingame-Abnahme offen.
 
 ## Historischer Quellstand: 0.4.3 (unveröffentlicht)

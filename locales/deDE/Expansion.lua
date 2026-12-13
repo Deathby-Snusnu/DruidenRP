@@ -77,3 +77,37 @@ for key, lines in pairs(voices) do
     -- Preserve existing target structure. No new target placeholders.
     if type(entry.ziel) == "table" then append(entry.ziel, lines) end
 end
+
+-- Distinct, target-free racial form voices and ambient reflections.
+local forms = {
+    NightElf = { BEAR = {"*senkt die mächtigen Pranken zwischen die Wurzeln und lauscht dem nächtlichen Hain.*", "*richtet das dichte Fell auf, während Mondlicht über den Rücken wandert.*"}, CAT = {"*gleitet auf leisen Pfoten durch einen Streifen Mondlicht.*", "*hält die Ohren zum Rauschen der alten Bäume gewandt.*"} },
+    Tauren = { BEAR = {"*stellt die schweren Pranken fest auf die Erde und schnaubt in den Wind.*", "*senkt den breiten Kopf, als lausche die Gestalt dem Herzschlag der Ebene.*"}, CAT = {"*duckt sich tief in das hohe Gras und richtet den Blick zum Horizont.*", "*prüft den Wind mit erhobener Schnauze, ehe die Pfoten weiterziehen.*"} },
+    Skyborne = { BEAR = {"*stemmt die Pranken gegen den Boden und hebt die Schnauze in die Brise.*", "*schüttelt das Fell, während eine Böe über die breiten Schultern streicht.*"}, CAT = {"*gleitet mit federnden Schritten über den windgepeitschten Boden.*", "*hält den Schwanz ruhig und folgt einer vorbeiziehenden Wolke mit den Augen.*"} },
+    SkyborneHighOrder = { BEAR = {"*setzt die Vorderpranken mit auffallend gleichmäßigen Bewegungen auf.*", "*richtet die schwere Gestalt mit ruhigem, ausgewogenem Stand aus.*"}, CAT = {"*setzt jede Pfote mit beinahe zeremonieller Genauigkeit vor die nächste.*", "*zieht den Schwanz in einem kontrollierten Bogen an den Körper.*"} },
+    SkyborneWindshaper = { BEAR = {"*schüttelt sich kräftig und lässt die Brise das dichte Fell zerzausen.*", "*dreht die mächtige Gestalt mit überraschender Leichtigkeit in den Wind.*"}, CAT = {"*springt spielerisch über einen Stein und landet beinahe geräuschlos.*", "*zuckt mit den Ohren, als folge die Gestalt einer unberechenbaren Böe.*"} },
+}
+for race, entries in pairs(forms) do
+    local profile = assert(root.racial[race],race)
+    for key, lines in pairs(entries) do
+        profile[key] = profile[key] or {gruppe={}}
+        append(profile[key].gruppe, lines)
+    end
+end
+-- The old recursive expansion populated these empty pools accidentally.
+append(root.racial.SkyborneHighOrder.MARK.gruppe, {"Möge das Gleichgewicht unsere Schritte leiten.", "*zeichnet ein symmetrisches Blattzeichen über den eigenen Händen.*"})
+append(root.racial.SkyborneHighOrder.REJUVENATION.gruppe, {"Heilung findet ihren eigenen Rhythmus. Ich helfe ihm, sich zu entfalten.", "*ordnet drei leuchtende Blütenblätter zu einem ruhigen Kreis.*"})
+append(root.racial.SkyborneWindshaper.MARK.gruppe, {"Wohin uns der Wind auch führt, möge die Wildnis uns begleiten.", "*lässt ein paar leuchtende Blätter um die eigene Gestalt wirbeln.*"})
+append(root.racial.SkyborneWindshaper.REJUVENATION.gruppe, {"Ein neuer Atemzug ist ein kleines Stück Freiheit.", "*fängt einen warmen Luftwirbel zwischen den offenen Händen ein.*"})
+local reflections = {
+    NightElf = {"Der Traum kennt auch den Duft eines Waldes, den wir längst verlassen haben.", "*verweilt unter den Sternen und betrachtet einen fernen Lichtpunkt.*"},
+    Tauren = {"Die Erdenmutter trägt auch jene, die den Weg erst noch finden müssen.", "*legt einen flachen Stein zurück ins Gras und verharrt dankbar.*"},
+    Skyborne = {"Manche Wege beginnen mit dem ersten Atemzug nach einem langen Flug.", "*hält eine Hand in den Luftzug und betrachtet die Bewegung der Blätter.*"},
+    SkyborneHighOrder = {"Auch im Traum lassen sich Zusammenhänge finden, ohne ihn in Regeln einzusperren.", "*ordnet drei Blätter zu einer Sternfigur und betrachtet die Zwischenräume.*"},
+    SkyborneWindshaper = {"Ein Traum braucht keinen festgelegten Flugplan.", "*lässt ein Blatt aus der offenen Hand in den Wind steigen.*"},
+}
+for race, lines in pairs(reflections) do
+    root.ambientRacial[race] = root.ambientRacial[race] or {}
+    local category = "DREAM"
+    root.ambientRacial[race][category] = root.ambientRacial[race][category] or {}
+    append(root.ambientRacial[race][category], lines)
+end

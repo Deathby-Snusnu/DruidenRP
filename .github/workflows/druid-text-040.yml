@@ -1,4 +1,4 @@
-name: DruidenRP 0.4.0 content
+name: DruidenRP content and runtime
 on:
   push:
   pull_request:
@@ -7,7 +7,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lua 5.4
-        run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Install Lua 5.1 and 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 lua5.4
       - name: Run druid runtime regression
         run: lua5.4 tests/test_addon.lua
+
+      - name: Python catalog contracts
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Content depth in Lua 5.1 and 5.4
+        run: |
+          lua5.1 tests/test_content_depth.lua
+          lua5.4 tests/test_content_depth.lua

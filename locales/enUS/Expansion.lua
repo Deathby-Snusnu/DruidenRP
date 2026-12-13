@@ -77,3 +77,37 @@ for key, lines in pairs(voices) do
     -- Preserve existing target structure. No new target placeholders.
     if type(entry.ziel) == "table" then append(entry.ziel, lines) end
 end
+
+-- Distinct, target-free racial form voices and ambient reflections.
+local forms = {
+    NightElf = { BEAR = {"*settles massive paws among the roots and listens to the nocturnal grove.*", "*bristles the thick fur as moonlight crosses the back.*"}, CAT = {"*glides on silent paws through a strip of moonlight.*", "*turns the ears toward the rustling of ancient trees.*"} },
+    Tauren = { BEAR = {"*plants heavy paws firmly on the earth and snorts into the wind.*", "*lowers the broad head as if listening to the heartbeat of the plains.*"}, CAT = {"*crouches low in the tall grass and looks toward the horizon.*", "*tests the wind with muzzle raised before the paws move onward.*"} },
+    Skyborne = { BEAR = {"*braces the paws against the earth and lifts the muzzle into the breeze.*", "*shakes the fur as a gust brushes the broad shoulders.*"}, CAT = {"*glides in springing steps across the windswept ground.*", "*holds the tail still and follows a passing cloud with the eyes.*"} },
+    SkyborneHighOrder = { BEAR = {"*sets the forepaws down with strikingly even movements.*", "*aligns the heavy form in a calm, balanced stance.*"}, CAT = {"*places each paw ahead of the next with almost ceremonial precision.*", "*draws the tail close to the body in a controlled arc.*"} },
+    SkyborneWindshaper = { BEAR = {"*shakes vigorously and lets the breeze ruffle the thick fur.*", "*turns the massive form into the wind with surprising lightness.*"}, CAT = {"*bounds playfully over a stone and lands almost silently.*", "*flicks the ears as though following an unpredictable gust.*"} },
+}
+for race, entries in pairs(forms) do
+    local profile = assert(root.racial[race],race)
+    for key, lines in pairs(entries) do
+        profile[key] = profile[key] or {gruppe={}}
+        append(profile[key].gruppe, lines)
+    end
+end
+-- The old recursive expansion populated these empty pools accidentally.
+append(root.racial.SkyborneHighOrder.MARK.gruppe, {"May balance guide our steps.", "*traces a symmetrical leaf sigil above the hands.*"})
+append(root.racial.SkyborneHighOrder.REJUVENATION.gruppe, {"Healing finds its own rhythm. I help it unfold.", "*arranges three luminous petals in a calm circle.*"})
+append(root.racial.SkyborneWindshaper.MARK.gruppe, {"Wherever the wind takes us, may the wilds go with us.", "*lets a few luminous leaves swirl around the body.*"})
+append(root.racial.SkyborneWindshaper.REJUVENATION.gruppe, {"A new breath is a small measure of freedom.", "*catches a warm swirl of air between the open palms.*"})
+local reflections = {
+    NightElf = {"The Dream remembers the scent of a forest we left long ago.", "*lingers beneath the stars and watches a distant point of light.*"},
+    Tauren = {"The Earth Mother carries even those who have yet to find their way.", "*returns a flat stone to the grass and pauses in gratitude.*"},
+    Skyborne = {"Some roads begin with the first breath after a long flight.", "*holds a hand in the current and watches the leaves move.*"},
+    SkyborneHighOrder = {"Even in dreams we can find patterns without imprisoning them in rules.", "*arranges three leaves in a star pattern and studies the spaces between them.*"},
+    SkyborneWindshaper = {"A dream needs no fixed flight plan.", "*lets a leaf rise from the open palm into the wind.*"},
+}
+for race, lines in pairs(reflections) do
+    root.ambientRacial[race] = root.ambientRacial[race] or {}
+    local category = "DREAM"
+    root.ambientRacial[race][category] = root.ambientRacial[race][category] or {}
+    append(root.ambientRacial[race][category], lines)
+end
