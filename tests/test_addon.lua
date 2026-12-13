@@ -165,16 +165,16 @@ end
 check(client.env.DruidenRP_CharacterDB.textChance == 100, "invalid chance rejected")
 check(client.env.DruidenRP_CharacterDB.cooldown == 0, "invalid cooldown rejected")
 client.group, client.raid, client.instance = true, true, true
-check(client.addon.TryText("BEAR"), "default channel text in group and raid")
+check(client.addon.TryText("GIFT"), "default channel text in group and raid")
 check(client.messages[#client.messages].channel == "SAY", "default stays say in group and raid")
 client.command("channel PARTY")
-check(client.addon.TryText("BEAR"), "configured party channel")
+check(client.addon.TryText("GIFT"), "configured party channel")
 check(client.messages[#client.messages].channel == "PARTY", "party channel setting")
 client.command("channel RAID")
-check(client.addon.TryText("BEAR"), "configured raid channel")
+check(client.addon.TryText("GIFT"), "configured raid channel")
 check(client.messages[#client.messages].channel == "RAID", "raid channel setting")
 client.command("channel INSTANCE_CHAT")
-check(client.addon.TryText("BEAR"), "configured instance channel")
+check(client.addon.TryText("GIFT"), "configured instance channel")
 check(client.messages[#client.messages].channel == "INSTANCE_CHAT", "instance channel setting")
 client.group, client.raid, client.instance = false, false, false
 client.command("channel AUTO")
@@ -185,7 +185,7 @@ for _, setup in ipairs({
     { true, true, true, "INSTANCE_CHAT" },
 }) do
     client.group, client.raid, client.instance = setup[1], setup[2], setup[3]
-    check(client.addon.TryText("BEAR"), "auto channel text")
+    check(client.addon.TryText("GIFT"), "auto channel text")
     check(client.messages[#client.messages].channel == setup[4], "auto channel priority")
     if setup[4] ~= "SAY" then
         check(client.messages[#client.messages].language == nil, "no group racial language")
@@ -196,8 +196,11 @@ client.command("channel RAID")
 count = #client.messages
 check(not client.addon.TryText("MARK") and #client.messages == count, "unavailable raid rejected")
 client.command("channel EMOTE")
-check(client.addon.TryText("BEAR"), "emote channel")
+check(client.addon.TryText("GIFT"), "emote channel")
 check(client.messages[#client.messages].language == nil, "no emote language")
+client.command("channel SAY")
+check(client.addon.TryText("BEAR"), "racial bear action is available")
+check(client.messages[#client.messages].channel == "EMOTE", "racial bear uses emote rather than speech")
 client.command("channel PARTY")
 local druidDB = client.env.DruidenRP_CharacterDB
 druidDB.personalTexts.TEST_EMOTE = { "*  richtet sich auf und hebt die Hand.  *" }

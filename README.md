@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.4.3`
+## Aktueller Quellstand: Version `0.5.0`
+
+Erste redaktionelle Inhaltswelle: alle 59 bestehenden allgemeinen RP-Schlüssel in DE/EN/FR mit jeweils zwei neuen individuellen Varianten. Tiergestalt-Aktionen erhalten neue wortlose Emotes statt gesprochener Fülltexte; bestehende Basis- und persönliche Texte bleiben erhalten. Die rekursive Standard-Expansion entfällt. Alle fünf vorhandenen Volksprofile erhalten eigene wortlose BEAR/CAT-Pools und je zwei DREAM-Ambient-Varianten. Die zuvor leeren zielneutralen MARK/REJUVENATION-Pools der beiden Skyborne-Fraktionen erhalten eigene Texte. Bestehende Fraktionsfallbacks bleiben erhalten. Keine neuen Cast-Zuordnungen, Chat-Events oder Änderungen an der Zielauflösung. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.4.3`
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
