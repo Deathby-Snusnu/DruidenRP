@@ -435,4 +435,62 @@ addon.localeData.deDE.texts = {
     DEMORALIZING_ROAR = { name = "Demoralisierendes Gebrüll", gruppe = { "Mut klingt anders als dieses Knurren.", "Ein Wald voller Gegner kann plötzlich sehr still werden.", "*hebt den schweren Kopf und entfesselt ein grollendes Gebrüll.*", "*stellt das Fell auf und lässt die Stimme über die Lichtung rollen.*" }, },
     SHAPE_SHIFT = { name = "Gestaltwandel", gruppe = { "Die Haut ist nur eine Form des Lebens.", "Ich trage viele Gestalten, doch nur eine Erinnerung.", "*senkt den Kopf, während der Körper im grünen Schimmer verschmilzt.*", "*zieht die Hände an die Brust, als würde eine andere Silhouette erwachen.*" }, },
     REJUVENATING_BLOOM = { name = "Verjüngende Blüte", gruppe = { "Auch die kleinste Blüte kennt den Weg zurück zum Leben.", "Ein frischer Trieb zwischen den Steinen genügt als Zeichen.", "*lässt eine einzelne Knospe zwischen den Fingern erblühen.*", "*verstreut einen sanften grünen Schimmer über eine Wunde.*" }, ziel = { "%s, die Wildnis schenkt Euch einen neuen Anfang." }, },
+    COWER = {
+        name = "Ducken",
+        gruppe = {
+            "*legt die Ohren zurück und duckt sich dicht an den Boden.*",
+            "*zieht die Pfoten unter den Körper und wird ganz still.*",
+            "*senkt den Kopf und weicht mit geschmeidigen Schritten zurück.*",
+            "*hält den Schweif dicht am Körper und vermeidet jede auffällige Bewegung.*",
+        },
+    },
+    RAVAGE = {
+        name = "Verheeren",
+        gruppe = {
+            "*springt mit einem tiefen Knurren aus der Deckung.*",
+            "*setzt die Pfoten nach dem gewaltigen Sprung wieder fest auf.*",
+            "*wirft sich mit gesträubtem Fell nach vorn.*",
+            "*faucht kurz und fängt den Schwung geschmeidig ab.*",
+        },
+        ziel = {
+            "*springt %s mit einem rauen Fauchen entgegen.*",
+            "*richtet den wachsamen Blick nach dem Sprung auf %s.*",
+        },
+    },
+    TELEPORT_MOONGLADE = {
+        name = "Teleport: Mondlichtung",
+        gruppe = {
+            "Die Wege des Waldes führen mich zurück zu seinem stillen Herzen.",
+            "*zeichnet einen silbernen Mondbogen in die Luft und schließt die Augen.*",
+            "Zwischen den Wurzeln der Welt wartet ein vertrauter Hain.",
+            "*lauscht dem leisen Ruf der Mondlichtung, während Naturlicht die Gestalt umhüllt.*",
+        },
+    },
+    BERSERK = {
+        name = "Berserker",
+        gruppe = {
+            "*stößt ein tiefes, wildes Brüllen aus und stemmt die Pfoten in den Boden.*",
+            "*schüttelt die Anspannung aus dem Fell und fletscht die Zähne.*",
+            "*schnaubt heftig, während die Ruhe einem wilden Drängen weicht.*",
+            "*senkt die Schultern und lässt ein ungeduldiges Knurren hören.*",
+        },
+    },
+    SHIFTING_POWER = {
+        name = "Shifting Power",
+        gruppe = {
+            "*schüttelt einen grünen Lichtschimmer aus dem Fell und richtet sich mit neuer Energie auf.*",
+            "*verlagert federnd das Gewicht von einer Pfote auf die andere.*",
+            "*atmet tief ein, während ein kurzer Naturlichtfunke über den Rücken huscht.*",
+            "*streckt die Glieder und setzt die Pfoten mit neuer Spannkraft auf.*",
+        },
+    },
+    TRACK_HUMANOIDS = {
+        name = "Humanoide aufspüren",
+        gruppe = {
+            "*hebt die Schnauze und wittert eine fremde Spur in der Luft.*",
+            "*betrachtet die Abdrücke fremder Stiefel zwischen den Blättern.*",
+            "*dreht die Ohren in verschiedene Richtungen und lauscht aufmerksam.*",
+            "*senkt die Schnauze nahe an den Boden und folgt der Fährte mit dem Blick.*",
+        },
+    },
 }

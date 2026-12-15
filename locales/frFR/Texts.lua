@@ -68,4 +68,62 @@ addon.localeData.frFR.texts = {
     DEMORALIZING_ROAR = { name = "Rugissement démoralisant", gruppe = { "Le courage ne ressemble pas à ce grognement.", "Même une forêt pleine d'ennemis peut se taire.", "*lève la tête et pousse un rugissement grave.*", "*hérisse le poil et remplit la clairière de son cri.*" }, },
     SHAPE_SHIFT = { name = "Métamorphose", gruppe = { "La peau n'est qu'une forme de la vie.", "Je porte plusieurs formes mais une seule mémoire.", "*baisse la tête tandis que le corps se fond dans une lueur verte.*", "*ramène les mains à la poitrine tandis qu'une nouvelle forme apparaît.*" }, },
     REJUVENATING_BLOOM = { name = "Floraison régénératrice", gruppe = { "La plus petite fleur connaît le chemin de la vie.", "Une pousse entre les pierres suffit pour promettre le printemps.", "*fait éclore un bouton entre ses doigts.*", "*répand une tendre lueur verte sur une plaie.*" }, ziel = { "%s, la nature offre un nouveau départ." }, },
+    COWER = {
+        name = "Dérobade",
+        gruppe = {
+            "*rabaisse les oreilles et se tapit près du sol.*",
+            "*ramène les pattes sous son corps et s'immobilise.*",
+            "*baisse la tête et recule à pas souples.*",
+            "*garde la queue près du corps et évite tout mouvement voyant.*",
+        },
+    },
+    RAVAGE = {
+        name = "Ravage",
+        gruppe = {
+            "*bondit hors de sa cachette dans un grondement sourd.*",
+            "*repose fermement ses pattes après un bond puissant.*",
+            "*se jette en avant, le pelage hérissé.*",
+            "*feule brièvement et amortit son élan avec souplesse.*",
+        },
+        ziel = {
+            "*bondit vers %s dans un feulement rauque.*",
+            "*fixe %s d'un regard vigilant après le bond.*",
+        },
+    },
+    TELEPORT_MOONGLADE = {
+        name = "Téléportation : Reflet-de-Lune",
+        gruppe = {
+            "Les sentiers de la forêt me ramènent vers son cœur paisible.",
+            "*trace un croissant argenté dans l'air et ferme les yeux.*",
+            "Entre les racines du monde attend un bosquet familier.",
+            "*écoute l'appel discret de Reflet-de-Lune tandis qu'une lumière naturelle enveloppe sa silhouette.*",
+        },
+    },
+    BERSERK = {
+        name = "Berserk",
+        gruppe = {
+            "*pousse un rugissement sauvage et ancre ses pattes dans le sol.*",
+            "*secoue son pelage tendu et montre les crocs.*",
+            "*renifle violemment tandis que le calme cède à une ardeur sauvage.*",
+            "*abaisse les épaules et laisse entendre un grondement impatient.*",
+        },
+    },
+    SHIFTING_POWER = {
+        name = "Shifting Power",
+        gruppe = {
+            "*secoue une lueur verte de son pelage et se redresse avec une énergie renouvelée.*",
+            "*déplace son poids avec souplesse d'une patte à l'autre.*",
+            "*inspire profondément tandis qu'une étincelle naturelle parcourt son dos.*",
+            "*étire ses membres et pose ses pattes avec une vigueur nouvelle.*",
+        },
+    },
+    TRACK_HUMANOIDS = {
+        name = "Pistage des humanoïdes",
+        gruppe = {
+            "*lève le museau et flaire une piste inconnue dans l'air.*",
+            "*examine des empreintes de bottes inconnues parmi les feuilles.*",
+            "*oriente ses oreilles dans différentes directions et écoute attentivement.*",
+            "*abaisse le museau près du sol et suit la piste du regard.*",
+        },
+    },
 }

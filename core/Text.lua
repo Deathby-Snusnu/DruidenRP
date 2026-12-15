@@ -61,6 +61,12 @@ end
 -- Newly added actions use explicit target categories; older keys keep
 -- their existing behavior and personal text overrides.
 local ACTION_TARGET_MODES = {
+    COWER = "S",
+    RAVAGE = "E",
+    TELEPORT_MOONGLADE = "S",
+    BERSERK = "S",
+    SHIFTING_POWER = "S",
+    TRACK_HUMANOIDS = "S",
     HURRICANE = "S",
     ECLIPSE = "S",
     WILD_GROWTH = "S",
@@ -119,6 +125,11 @@ local function ResolveTargetName(key)
 end
 
 local function ResolvePersonalTargetName(key)
+    -- Apply explicit rules to the new keys; keep historical personal behavior.
+    if key == "COWER" or key == "RAVAGE" or key == "TELEPORT_MOONGLADE"
+        or key == "BERSERK" or key == "SHIFTING_POWER" or key == "TRACK_HUMANOIDS" then
+        return ResolveTargetName(key)
+    end
     if SELF_ONLY[key] then return nil end
     if FRIENDLY_OR_SELF[key] then return FriendlyTargetName() or SafeUnitName("player") end
     if FRIENDLY_ONLY[key] then return FriendlyTargetName() end

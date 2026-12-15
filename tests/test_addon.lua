@@ -264,7 +264,7 @@ for key, pool in pairs(client.addon.texts) do
     check(client.addon.TryText(key), key .. " with target")
     check(not client.messages[#client.messages].text:find("%s", 1, true), "resolved placeholder")
 end
-check(categories == 59, "all 59 existing and added druid categories present")
+check(categories == 65, "all 65 existing and added druid categories present")
 for race, pools in pairs(client.addon.racial) do
     client.race = race
     for key in pairs(pools) do
@@ -611,5 +611,35 @@ musicDruid.command("music chance 101")
 check(ma.db.musicChance==100, "bad music chance rejected")
 musicDruid.command("music off")
 check(ma.ChooseMusicText("REJUVENATION")==nil, "music off suppresses text")
+
+-- New keys: no selected unit name on self actions; enemy-only Ravage.
+for _,lang in ipairs({"deDE","enUS","frFR"}) do
+    local c = newClient({db={textChance=100,cooldown=0,racialTextChance=0}})
+    assert(c.addon.SetOutputLanguage(lang))
+    local d=c.addon.localeData[lang].texts
+    for _,key in ipairs({"COWER","BERSERK","SHIFTING_POWER","TRACK_HUMANOIDS","TELEPORT_MOONGLADE"}) do
+        c.target="SENTINEL"
+        for _,hostile in ipairs({true,false}) do
+            c.hostile=hostile
+            check(c.addon.BuildText(key)==d[key].gruppe[1],lang.."/"..key)
+            c.addon.db.personalTexts[key]={"Personal %s"}
+            check(c.addon.BuildText(key)==d[key].gruppe[1],"no personal target on self action")
+            c.addon.db.personalTexts[key]=nil
+        end
+        c.target=nil
+        check(c.addon.BuildText(key)==d[key].gruppe[1],key.." no target")
+    end
+    c.target="SENTINEL"; c.hostile=false
+    check(c.addon.BuildText("RAVAGE")==d.RAVAGE.gruppe[1],"friendly Ravage uses generic")
+    c.hostile=true
+    check(c.addon.BuildText("RAVAGE"):find("SENTINEL",1,true),"enemy Ravage names enemy")
+    c.addon.db.personalTexts.RAVAGE={"*personal %s*"}
+    check(c.addon.BuildText("RAVAGE")=="*personal SENTINEL*","enemy personal")
+    c.hostile=false
+    check(c.addon.BuildText("RAVAGE")==d.RAVAGE.gruppe[1],"friendly personal fallback")
+    c.addon.db.personalTexts.RAVAGE=nil
+    c.target=nil
+    check(c.addon.BuildText("RAVAGE")==d.RAVAGE.gruppe[1],"no target Ravage")
+end
 
 print("PASS: " .. checks .. " checks")
