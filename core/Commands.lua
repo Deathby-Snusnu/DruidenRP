@@ -202,7 +202,7 @@ SlashCmdList.DRUIDENRP = function(message)
     elseif command == "status" and argument == "" then
         addon.CommandStatus()
     elseif command == "debug" and argument == "" then
-        addon.CommandDebug("DRUID", "0.5.0")
+        addon.CommandDebug("DRUID", "0.5.1")
     elseif command == "chance" or command == "cooldown" then
         local maximum = command == "chance" and 100 or 3600
         local value = tonumber(argument)

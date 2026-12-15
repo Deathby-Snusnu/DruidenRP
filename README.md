@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.5.0`
+## Aktueller Quellstand: Version `0.5.1`
+
+Sechs neue Textschlüssel in DE/EN/FR: COWER, RAVAGE, TELEPORT_MOONGLADE, BERSERK, SHIFTING_POWER, TRACK_HUMANOIDS. Insgesamt 65 allgemeine RP-Schlüssel, je vier neue allgemeine Varianten, RAVAGE mit zwei zusätzlichen Feindziel-Emotes pro Sprache. Tiergestalt-Aktionen ausschließlich wortlos; nur RAVAGE nutzt ein feindliches Ziel. Die neuen Zielregeln gelten auch für persönliche Texte dieser sechs Schlüssel, alte persönliche Zielregeln unverändert. Keine neuen Events oder automatischen Chat-Ausgaben. Manuell per `/drp <Schlüssel>` nutzbar; Registry-Integration separat nach Merge. Anzeigenamen für neue Talente sind Referenznamen, kein bestätigter lokalisierter /cast-Name. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.5.0`
 
 Erste redaktionelle Inhaltswelle: alle 59 bestehenden allgemeinen RP-Schlüssel in DE/EN/FR mit jeweils zwei neuen individuellen Varianten. Tiergestalt-Aktionen erhalten neue wortlose Emotes statt gesprochener Fülltexte; bestehende Basis- und persönliche Texte bleiben erhalten. Die rekursive Standard-Expansion entfällt. Alle fünf vorhandenen Volksprofile erhalten eigene wortlose BEAR/CAT-Pools und je zwei DREAM-Ambient-Varianten. Die zuvor leeren zielneutralen MARK/REJUVENATION-Pools der beiden Skyborne-Fraktionen erhalten eigene Texte. Bestehende Fraktionsfallbacks bleiben erhalten. Keine neuen Cast-Zuordnungen, Chat-Events oder Änderungen an der Zielauflösung. Ingame-Abnahme offen.
 

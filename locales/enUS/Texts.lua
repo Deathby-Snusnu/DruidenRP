@@ -68,4 +68,62 @@ addon.localeData.enUS.texts = {
     DEMORALIZING_ROAR = { name = "Demoralizing Roar", gruppe = { "Courage does not sound like this growl.", "Even a forest full of foes can fall silent.", "*raises a heavy head and unleashes a rolling bellow.*", "*bristles the fur and fills the clearing with a roar.*" }, },
     SHAPE_SHIFT = { name = "Shapeshifting", gruppe = { "Skin is only one form that life may wear.", "I carry many shapes but only one memory.", "*bows the head as the body dissolves into green light.*", "*draws both hands inward as a new silhouette begins to wake.*" }, },
     REJUVENATING_BLOOM = { name = "Rejuvenating Bloom", gruppe = { "Even the smallest flower knows the way back to life.", "A fresh shoot between stones is enough to promise spring.", "*lets a single bud unfold between the fingers.*", "*scatters a tender green glow across a wound.*" }, ziel = { "%s, the wilds offer another beginning." }, },
+    COWER = {
+        name = "Cower",
+        gruppe = {
+            "*flattens the ears and crouches close to the ground.*",
+            "*draws the paws beneath the body and becomes very still.*",
+            "*lowers the head and retreats with fluid steps.*",
+            "*holds the tail close and avoids conspicuous movement.*",
+        },
+    },
+    RAVAGE = {
+        name = "Ravage",
+        gruppe = {
+            "*leaps from cover with a low growl.*",
+            "*plants the paws firmly after the powerful leap.*",
+            "*lunges forward with bristling fur.*",
+            "*hisses briefly and absorbs the momentum gracefully.*",
+        },
+        ziel = {
+            "*leaps toward %s with a harsh hiss.*",
+            "*fixes a watchful gaze on %s after the leap.*",
+        },
+    },
+    TELEPORT_MOONGLADE = {
+        name = "Teleport: Moonglade",
+        gruppe = {
+            "The forest paths lead me back to its quiet heart.",
+            "*traces a silver crescent in the air and closes the eyes.*",
+            "Among the roots of the world a familiar grove awaits.",
+            "*listens to Moonglade's quiet call as natural light envelops the body.*",
+        },
+    },
+    BERSERK = {
+        name = "Berserk",
+        gruppe = {
+            "*lets out a deep wild roar and braces the paws against the earth.*",
+            "*shakes tension from the fur and bares the teeth.*",
+            "*snorts fiercely as calm gives way to wild urgency.*",
+            "*lowers the shoulders and lets out an impatient growl.*",
+        },
+    },
+    SHIFTING_POWER = {
+        name = "Shifting Power",
+        gruppe = {
+            "*shakes a green shimmer from the fur and rises with renewed energy.*",
+            "*shifts weight springily from one paw to the other.*",
+            "*breathes deeply as a brief spark of nature light passes over the back.*",
+            "*stretches the limbs and plants the paws with renewed vigor.*",
+        },
+    },
+    TRACK_HUMANOIDS = {
+        name = "Track Humanoids",
+        gruppe = {
+            "*raises the muzzle and scents an unfamiliar trail in the air.*",
+            "*examines unfamiliar bootprints among the leaves.*",
+            "*turns the ears in different directions and listens attentively.*",
+            "*lowers the muzzle near the ground and follows the trail with the eyes.*",
+        },
+    },
 }

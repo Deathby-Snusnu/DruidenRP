@@ -8,7 +8,7 @@ for line in io.lines("DruidenRP.toc") do
 end
 local languages = {"deDE","enUS","frFR"}
 local races = {"NightElf","Tauren","Skyborne","SkyborneHighOrder","SkyborneWindshaper"}
-local forms = {"BEAR","CAT","TRAVEL","AQUATIC","MOONKIN","TREE","FLIGHT","FAERIE_FIRE_FERAL","PRIMAL_BITE","LACERATE","POUNCE","SHRED","RAKE","RIP","FEROCIOUS_BITE","CLAW","MAUL","SWIPE","BASH","GROWL","ENRAGE","DASH","PROWL","FRENZIED_REGENERATION","CHALLENGING_ROAR","FERAL_CHARGE","DEMORALIZING_ROAR","SHAPE_SHIFT"}
+local forms = {"COWER","RAVAGE","BERSERK","SHIFTING_POWER","TRACK_HUMANOIDS","BEAR","CAT","TRAVEL","AQUATIC","MOONKIN","TREE","FLIGHT","FAERIE_FIRE_FERAL","PRIMAL_BITE","LACERATE","POUNCE","SHRED","RAKE","RIP","FEROCIOUS_BITE","CLAW","MAUL","SWIPE","BASH","GROWL","ENRAGE","DASH","PROWL","FRENZIED_REGENERATION","CHALLENGING_ROAR","FERAL_CHARGE","DEMORALIZING_ROAR","SHAPE_SHIFT"}
 local formSet = {}
 for _,k in ipairs(forms) do formSet[k]=true end
 local generic = {deDE="Die Wildnis antwortet auf meinen Ruf.",enUS="The wilds answer my call.",frFR="La nature repond a mon appel."}
@@ -39,7 +39,7 @@ for _,lang in ipairs(languages) do
             assert(isEmote(entry.gruppe[#entry.gruppe-offset-1]),key)
         end
     end
-    assert(n==59)
+    assert(n==65)
     for _,race in ipairs(races) do
         for _,key in ipairs({"BEAR","CAT"}) do
             local lines=d.racial[race][key].gruppe
@@ -54,4 +54,4 @@ for _,lang in ipairs(languages) do
         end
     end
 end
-print("DruidenRP: 59 action families, five form voices and Skyborne fallback pools")
+print("DruidenRP: 65 action families, five form voices and Skyborne fallback pools")

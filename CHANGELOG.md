@@ -1,4 +1,9 @@
-## Aktueller Quellstand: 0.5.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.5.1 (unveröffentlicht)
+
+- Sechs fehlende Fähigkeiten in drei Sprachen, 78 neue Textvarianten, 65 allgemeine Schlüssel. Fünf zielneutrale Aktionen und feindzielgebundenes RAVAGE, auch bei persönlichen Texten der neuen Schlüssel; bisherige persönliche Zielregeln bleiben unverändert.
+- Keine Cast-Zuordnungen, Events oder Chat-Automatik. Registry separat.
+
+## Historischer Quellstand: 0.5.0 (unveröffentlicht)
 
 - Individuelle Originaltexte und Emotes für alle 59 vorhandenen RP-Schlüssel in DE/EN/FR ersetzen die rekursive generische Expansion. Neue Tiergestalt-Aktionen sind wortlose Emotes; alte Basis- und persönliche Texte bleiben bestehen.
 - Fünf Volksprofile mit eigenen Bären-/Katzenhandlungen und Traum-Ambient, vier vormals leere zielneutrale Skyborne-Pools pro Sprache individuell ergänzt.
