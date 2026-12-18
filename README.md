@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.5.1`
+## Aktueller Quellstand: 0.5.2 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: Version `0.5.1`
 
 Sechs neue Textschlüssel in DE/EN/FR: COWER, RAVAGE, TELEPORT_MOONGLADE, BERSERK, SHIFTING_POWER, TRACK_HUMANOIDS. Insgesamt 65 allgemeine RP-Schlüssel, je vier neue allgemeine Varianten, RAVAGE mit zwei zusätzlichen Feindziel-Emotes pro Sprache. Tiergestalt-Aktionen ausschließlich wortlos; nur RAVAGE nutzt ein feindliches Ziel. Die neuen Zielregeln gelten auch für persönliche Texte dieser sechs Schlüssel, alte persönliche Zielregeln unverändert. Keine neuen Events oder automatischen Chat-Ausgaben. Manuell per `/drp <Schlüssel>` nutzbar; Registry-Integration separat nach Merge. Anzeigenamen für neue Talente sind Referenznamen, kein bestätigter lokalisierter /cast-Name. Ingame-Abnahme offen.
 

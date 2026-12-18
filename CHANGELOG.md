@@ -1,4 +1,8 @@
-## Aktueller Quellstand: 0.5.1 (unveröffentlicht)
+## Aktueller Quellstand: 0.5.2 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: 0.5.1 (unveröffentlicht)
 
 - Sechs fehlende Fähigkeiten in drei Sprachen, 78 neue Textvarianten, 65 allgemeine Schlüssel. Fünf zielneutrale Aktionen und feindzielgebundenes RAVAGE, auch bei persönlichen Texten der neuen Schlüssel; bisherige persönliche Zielregeln bleiben unverändert.
 - Keine Cast-Zuordnungen, Events oder Chat-Automatik. Registry separat.
