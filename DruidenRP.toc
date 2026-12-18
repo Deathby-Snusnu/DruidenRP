@@ -1,12 +1,13 @@
 ## Interface: 16001
-## Title: Druiden RP
+## Title: DruidenRP
 ## Notes: Rollenspieltexte fuer Druiden, abgeleitet von PaladinRP
 ## Author: Hannes; DruidenRP adaptation
-## Version: 0.5.1
+## Version: 0.5.2
 ## SavedVariablesPerCharacter: DruidenRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
 config\Settings.lua
+core\Console.lua
 locales\Init.lua
 locales\deDE\Texts.lua
 locales\deDE\Racial.lua

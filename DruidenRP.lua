@@ -51,8 +51,5 @@ eventFrame:SetScript("OnEvent", function()
     addon.isDruid = class == "DRUID"
     addon.ready = true
     addon.StartAmbientSystem()
-    addon.Notify("geladen. Befehle: /drp und /druidenrp.")
-    if not addon.isDruid then
-        addon.Notify("Kein Druide: Einstellungen verfuegbar, RP-Ausgabe deaktiviert.")
-    end
+    addon.Console.Login()
 end)
