@@ -6,28 +6,29 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 DruidenRP = addon
 addon.ready = false
 
 function addon.TryText(key)
     if not addon.ready then
-        addon.Notify("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.")
+        addon.Notify(L("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.", "Not loaded yet. Wait for PLAYER_LOGIN.", "Pas encore chargé. Attendez PLAYER_LOGIN."))
         return false
     end
     if not addon.isDruid then
-        addon.Notify("RP-Texte sind nur fuer Druiden verfuegbar.")
+        addon.Notify(L("RP-Texte sind nur für Druiden verfügbar.", "RP texts are only available for druids.", "Textes RP réservés aux druides."))
         return false
     end
     if type(key) ~= "string" or key == "" then
-        addon.Notify("Benutzung: /drp <textschluessel>. /drp list zeigt alle Texte.")
+        addon.Notify(L("Benutzung: /drp <textschlüssel>. /drp list zeigt alle Texte.", "Usage: /drp <key>. /drp list lists all texts.", "Utilisation : /drp <clé>. /drp list affiche tous les textes."))
         return false
     end
     if addon.FlushPendingAmbient and addon.FlushPendingAmbient() then return true end
     key = key:upper()
     local text = addon.BuildText(key)
     if not text then
-        addon.Notify("Kein nutzbarer Text fuer " .. key .. " vorhanden.")
+        addon.Notify(L("Kein nutzbarer Text für ", "No usable text for ", "Aucun texte utilisable pour ") .. key .. L(" vorhanden.", " available.", " disponible."))
         return false
     end
     if not addon.CooldownReady() then
