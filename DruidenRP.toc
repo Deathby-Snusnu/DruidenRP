@@ -2,7 +2,7 @@
 ## Title: DruidenRP
 ## Notes: Rollenspieltexte fuer Druiden, abgeleitet von PaladinRP
 ## Author: Hannes; DruidenRP adaptation
-## Version: 0.5.2
+## Version: 0.5.3
 ## SavedVariablesPerCharacter: DruidenRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
