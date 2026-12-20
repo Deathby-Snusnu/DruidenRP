@@ -60,7 +60,7 @@ local function choosePersonalLine(pool, target, pet)
                 local first, last = value:sub(1,1) == "*", value:sub(-1) == "*"
                 local payload = first and last and value:sub(2,-2) or value
                 payload = payload:match("^%s*(.-)%s*$")
-                if not missing and first == last and payload ~= "" and #payload <= 255
+                if not missing and first == last and payload ~= "" and #(first and last and payload or value) <= 255
                     and not value:find("[%c|]") and payload:sub(1,1) ~= "/" then
                     valid[#valid+1] = value
                 end
@@ -69,7 +69,7 @@ local function choosePersonalLine(pool, target, pet)
         if #valid > 0 then return valid[math.random(#valid)] end
     end
     return choose(pool, target) or (target and choose(pool.ziel, target))
-        or choose(pool.gruppe, nil) or choose(pool.ziel, nil)
+        or choose(pool.gruppe, target) or choose(pool.ziel, nil)
 end
 
 function addon.GetLocalizedPersonalText(key, target, pet)
