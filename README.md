@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.5.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -48,7 +50,7 @@ Sechs optional abrufbare Songmotive und vier zusätzliche allgemeine Fähigkeite
 
 MusicRP ist standardmäßig deaktiviert. Die bestehenden Cooldown- und Chatregeln bleiben wirksam. Die TOC enthält die neue Versionsnummer **0.4.1** sowie die Runtime-Dateien `music/CreativeVoices.lua` und `music/MusicRP.lua`. RPTextStudio erkennt neuere Versionen im Development-Kanal nach Merge auf `main`; für Stable muss ein GitHub-Release `v0.4.1` mit passender TOC veröffentlicht werden. Vor Updates lokale Textanpassungen sichern und die Vorschau prüfen.
 
-# Druiden RP
+## Druiden RP
 
 Eigenständiges WoW-RP-Chat-Add-on, abgeleitet vom Aufbau und Verhalten von
 PaladinRP (Hannes Weichselbaum; Code MPL-2.0, RP-Texte CC BY-SA 4.0).

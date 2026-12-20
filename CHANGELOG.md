@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.5.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -26,8 +28,6 @@ Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login
 - Version `0.4.3` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
 
-# Changelog
-
 Aenderungen an DruidenRP. Eine nicht belegte Release-Historie wird nicht
 rekonstruiert.
 
@@ -51,10 +51,12 @@ rekonstruiert.
   NATURES_GRASP, Locale-Erweiterungen und gemeinsame Anleitungen dokumentiert.
 
 ### Hinzugefuegt
+
 - Dynamische Schluessellisten mit `/drp list`, `/drp list racial` und
   `/drp list all` ergaenzt.
 
-### Geaendert
+### Weitere Änderungen
+
 - Nachtelfische REBIRTH-Texte in Englisch und Franzoesisch erweitert.
 - Datenbank, Textauswahl, Chat, Cooldown und Befehle in Kernmodule getrennt.
 - Oeffentliche `DruidenRP.TryText`-API fuer dokumentierte Makros exportiert.
@@ -78,7 +80,7 @@ rekonstruiert.
 
 ## [0.2.0] - 2026-10-14
 
-### Geaendert
+### Textauswahl und Fallback
 
 - Einheitliche Textauswahl und Fallback-Logik.
 - Personaltexte fallen bei unbrauchbarem Pool sauber auf Locale-Texte zurueck.
@@ -86,7 +88,7 @@ rekonstruiert.
 
 ## [0.1.1] - 2026-10-11
 
-### Hinzugefuegt
+### Neue Inhalte
 
 - "Griff der Natur" (`NATURES_GRASP`) in Deutsch, Englisch und Franzoesisch.
 - Eigene Texte fuer Nachtelfen, Tauren und Himmelsgeborene.
