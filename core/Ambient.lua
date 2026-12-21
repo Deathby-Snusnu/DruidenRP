@@ -17,34 +17,42 @@ local function chooseCategory()
     return categories[math.random(#categories)]
 end
 function addon.BuildAmbient(category)
-    if type(addon.GetLocalizedPersonalText) == "function" then
-        local personal = type(category) == "string"
-            and addon.GetLocalizedPersonalText("AMBIENT_" .. category)
-        personal = personal or addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
-        if personal then return personal end
-    end
-    local lang = addon.GetOutputLanguage()
-    local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
-    local baseRace
-    if race == "SkyborneHighOrder" or race == "SkyborneWindshaper" then
-        baseRace = "Skyborne"
-    end
-    local pool = addon.GetLocalePoolExact(lang, "ambientRacial", race, category)
-        or (baseRace and addon.GetLocalePoolExact(lang, "ambientRacial", baseRace, category))
-        or addon.GetLocalePoolExact(lang, "ambient", category)
-        or addon.GetLocalePoolExact("deDE", "ambientRacial", race, category)
-        or (baseRace and addon.GetLocalePoolExact("deDE", "ambientRacial", baseRace, category))
-        or addon.GetLocalePoolExact("deDE", "ambient", category)
-    if not pool or #pool == 0 then return nil end
-    local eligible = {}
-    for _, line in ipairs(pool) do
-        if type(line) == "string" and line ~= "" and not line:find("%s", 1, true)
-            and not line:find("%p", 1, true) then
-            eligible[#eligible+1] = line
+    local function personalText()
+        if type(addon.GetLocalizedPersonalText) == "function" then
+            local personal = type(category) == "string"
+                and addon.GetLocalizedPersonalText("AMBIENT_" .. category)
+            personal = personal or addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+            if personal then return personal end
         end
     end
-    if #eligible == 0 then return nil end
-    return eligible[math.random(#eligible)]
+    local function standardText()
+        local lang = addon.GetOutputLanguage()
+        local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
+        local baseRace
+        if race == "SkyborneHighOrder" or race == "SkyborneWindshaper" then
+            baseRace = "Skyborne"
+        end
+        local pool = addon.GetLocalePoolExact(lang, "ambientRacial", race, category)
+            or (baseRace and addon.GetLocalePoolExact(lang, "ambientRacial", baseRace, category))
+            or addon.GetLocalePoolExact(lang, "ambient", category)
+            or addon.GetLocalePoolExact("deDE", "ambientRacial", race, category)
+            or (baseRace and addon.GetLocalePoolExact("deDE", "ambientRacial", baseRace, category))
+            or addon.GetLocalePoolExact("deDE", "ambient", category)
+        if not pool or #pool == 0 then return nil end
+        local eligible = {}
+        for _, line in ipairs(pool) do
+            if type(line) == "string" and line ~= "" and not line:find("%s", 1, true)
+                and not line:find("%p", 1, true) then
+                eligible[#eligible+1] = line
+            end
+        end
+        if #eligible == 0 then return nil end
+        return eligible[math.random(#eligible)]
+    end
+    if addon.SelectPersonalOrStandard then
+        return addon.SelectPersonalOrStandard(personalText, standardText)
+    end
+    return personalText() or standardText()
 end
 function addon.QueueAmbient(category)
     if not addon.ready or not addon.isDruid or not addon.db or not addon.db.ambientEnabled then return false end
