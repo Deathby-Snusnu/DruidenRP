@@ -190,9 +190,11 @@ SlashCmdList.DRUIDENRP = function(message)
     command = command and command:lower() or "help"
     argument = argument or ""
     if command == "?" then command = "help" end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, argument, "/drp") then return end
     if addon.HandleCommandQuery(command, argument, "/drp") then return end
     if command == "help" and argument == "" then
         addon.CommandHelp("/drp")
+        addon.Notify("/drp personal chance [0-100]")
         addon.Notify(L("/drp list [racial|all] | /drp <schlüssel> | /drp status", "/drp list [racial|all] | /drp <key> | /drp status", "/drp list [racial|all] | /drp <clé> | /drp status"))
         addon.Notify("/drp chance 0-100 | /drp cooldown 0-3600")
         addon.Notify("/drp channel [SAY | YELL | EMOTE | PARTY | RAID | INSTANCE_CHAT | AUTO]")
